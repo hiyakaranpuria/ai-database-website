@@ -1,11 +1,11 @@
+import dotenv from 'dotenv';
+dotenv.config();
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import connectDB from './config/database.js';
 import authRoutes from './routes/authRoutes.js';
+import verificationRoutes from './routes/verificationRoutes.js';
 
-// Load environment variables
-dotenv.config();
 
 // Connect to MongoDB
 connectDB();
@@ -29,6 +29,8 @@ app.use((req, res, next) => {
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/verification', verificationRoutes);
+
 
 // Health check route
 app.get('/api/health', (req, res) => {
@@ -45,7 +47,7 @@ app.get('/api/test-db', async (req, res) => {
     const mongoose = await import('mongoose');
     const collections = await mongoose.connection.db.listCollections().toArray();
     const stats = await mongoose.connection.db.stats();
-    
+
     res.status(200).json({
       success: true,
       message: 'Database connection is working',
